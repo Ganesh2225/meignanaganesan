@@ -1,6 +1,7 @@
 import { ScrollTrigger, useGSAP } from './gsap'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Services from './components/Services'
 import About from './components/About'
 import Skills from './components/Skills'
 import Experience from './components/Experience'
@@ -24,6 +25,7 @@ function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Services />
         <About />
         <Skills />
         <Experience />

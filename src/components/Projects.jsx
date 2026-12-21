@@ -59,9 +59,21 @@ const Projects = () => {
                   <h3 className="mt-2 font-display text-2xl font-medium leading-tight text-ink">
                     {project.title}
                   </h3>
-                  <p className="mt-3 mb-5 text-sm leading-relaxed text-muted sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
                     {project.description}
                   </p>
+                  {project.tech?.length ? (
+                    <ul className="mt-4 mb-5 flex flex-wrap gap-2">
+                      {project.tech.map((item) => (
+                        <li
+                          key={item}
+                          className="bg-spruce-soft text-spruce text-xs font-medium px-2.5 py-1 rounded-full"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {project.url ? (
                     <a
                       href={project.url}

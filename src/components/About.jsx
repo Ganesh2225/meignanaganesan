@@ -14,8 +14,9 @@ const About = () => {
       eyebrow="About"
       title="Full stack, from the interface to the database."
       description="Responsive web applications and e-commerce websites, built with the stack I use every day."
+      tight
     >
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)] lg:gap-12">
+      <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)] lg:gap-12">
         <div data-animate className="space-y-5 text-base leading-relaxed text-ink sm:text-lg">
           <p>
             I&apos;m a full stack developer with 3+ years of experience building
@@ -33,15 +34,15 @@ const About = () => {
         <div
           data-animate
           data-hover="lift"
-          className="rounded-2xl border border-line bg-paper-card p-6 shadow-card sm:p-8"
+          className="rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-6"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-spruce">
             Focus
           </p>
-          <p className="mt-4 font-display text-2xl font-medium leading-snug text-ink">
+          <p className="mt-3 font-display text-xl font-medium leading-snug text-ink">
             Interfaces, commerce, APIs, and the databases behind them.
           </p>
-          <dl className="mt-8 space-y-5 border-t border-line pt-6">
+          <dl className="mt-5 space-y-3 border-t border-line pt-4">
             {facts.map((fact) => (
               <div key={fact.label}>
                 <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">

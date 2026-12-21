@@ -12,6 +12,8 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
+const desktopLinks = navLinks.filter((link) => link.href !== '#contact')
+
 const Navbar = () => {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
@@ -64,7 +66,7 @@ const Navbar = () => {
         </a>
 
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
-          {navLinks.map((link) => (
+          {desktopLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -76,7 +78,11 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="btn-primary px-4">
+          <a
+            href="#contact"
+            aria-current={active === '#contact' ? 'location' : undefined}
+            className="btn-primary px-4"
+          >
             Contact
           </a>
         </nav>

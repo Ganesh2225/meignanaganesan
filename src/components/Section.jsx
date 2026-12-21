@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../gsap'
 
-const Section = ({ id, eyebrow, title, description, children }) => {
+const Section = ({ id, eyebrow, title, description, children, tight = false }) => {
   const sectionRef = useRef(null)
 
   useGSAP(
@@ -72,7 +72,11 @@ const Section = ({ id, eyebrow, title, description, children }) => {
   }, [])
 
   return (
-    <section id={id} ref={sectionRef} className="scroll-mt-24 py-16 sm:py-24">
+    <section
+      id={id}
+      ref={sectionRef}
+      className={`scroll-mt-24 ${tight ? 'py-12 sm:py-16' : 'py-16 sm:py-24'}`}
+    >
       <div className="shell">
         {title ? (
           <div

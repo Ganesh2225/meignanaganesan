@@ -1,25 +1,55 @@
 import { useState } from 'react'
-import { Linkedin, Mail, MapPin, Phone } from 'lucide-react'
+import { Linkedin, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import Section from './Section'
 import { profile } from '../data'
 
 const Contact = () => {
-  const [status, setStatus] = useState('')
+  const [submitState, setSubmitState] = useState('idle')
+  const [senderName, setSenderName] = useState('')
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
     const name = String(data.get('name') || '').trim()
     const email = String(data.get('email') || '').trim()
     const message = String(data.get('message') || '').trim()
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`)
-    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\n${email}`)
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-    setStatus(
-      `Thanks, ${name}. Your email app should open with this message. If it does not, write to ${profile.email}.`,
-    )
-    form.reset()
+    const honey = String(data.get('_honey') || '').trim()
+
+    if (honey) {
+      setSenderName(name)
+      setSubmitState('success')
+      form.reset()
+      return
+    }
+
+    setSubmitState('submitting')
+    setSenderName(name)
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/meignanaganesans@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio enquiry from ${name}`,
+          _template: 'table',
+          _honey: honey,
+        }),
+      })
+
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || result.success === false || result.success === 'false') {
+        throw new Error('Form submission failed')
+      }
+
+      setSubmitState('success')
+      form.reset()
+    } catch {
+      setSubmitState('error')
+    }
   }
 
   const details = [
@@ -36,6 +66,13 @@ const Contact = () => {
       icon: Phone,
     },
     {
+      label: 'WhatsApp',
+      value: 'Chat on WhatsApp',
+      href: profile.whatsappHref,
+      icon: MessageCircle,
+      external: true,
+    },
+    {
       label: 'LinkedIn',
       value: profile.linkedinLabel,
       href: profile.linkedin,
@@ -44,12 +81,14 @@ const Contact = () => {
     },
   ]
 
+  const isSubmitting = submitState === 'submitting'
+
   return (
     <Section
       id="contact"
       eyebrow="Contact"
       title="Ways to reach me."
-      description="Email and phone go straight through. The form opens your email app with the message ready to send."
+      description="Email, phone, and WhatsApp go straight through. The form sends your message directly from this page."
     >
       <div className="grid min-w-0 gap-6 lg:grid-cols-2">
         <div
@@ -98,20 +137,32 @@ const Contact = () => {
                 </div>
               </div>
             </address>
-            <a
-              href={profile.resume}
-              download="Meignanaganesan_S_Resume.pdf"
-              className="btn-primary mt-8"
-            >
-              Download Resume
-              <span className="sr-only">PDF</span>
-            </a>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href={profile.resume}
+                download="Meignanaganesan_S_Resume.pdf"
+                className="btn-primary"
+              >
+                Download Resume
+                <span className="sr-only">PDF</span>
+              </a>
+              <a
+                href={profile.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-spruce hover:text-spruce"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                Chat on WhatsApp
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
           </div>
 
         <form
           data-animate
           onSubmit={handleSubmit}
-          className="h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
+          className="relative h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
         >
             <h3 className="font-display text-2xl font-medium text-ink">Send a message</h3>
             <div className="mt-6 space-y-4">
@@ -126,7 +177,8 @@ const Contact = () => {
                   required
                   autoComplete="name"
                   placeholder="Your name"
-                  className="w-full rounded-lg border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted/70"
+                  disabled={isSubmitting}
+                  className="w-full rounded-lg border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted/70 disabled:opacity-70"
                 />
               </div>
               <div>
@@ -140,7 +192,8 @@ const Contact = () => {
                   required
                   autoComplete="email"
                   placeholder="you@email.com"
-                  className="w-full rounded-lg border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted/70"
+                  disabled={isSubmitting}
+                  className="w-full rounded-lg border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted/70 disabled:opacity-70"
                 />
               </div>
               <div>
@@ -153,15 +206,42 @@ const Contact = () => {
                   required
                   rows={5}
                   placeholder="Tell me a little about what you need."
-                  className="w-full resize-y rounded-lg border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted/70"
+                  disabled={isSubmitting}
+                  className="w-full resize-y rounded-lg border border-line bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted/70 disabled:opacity-70"
                 />
               </div>
-              <button type="submit" className="btn-primary w-full sm:w-auto">
-                Send message
+              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                <label htmlFor="company-website">Company website</label>
+                <input
+                  id="company-website"
+                  name="_honey"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+              <button
+                type="submit"
+                className="btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Sending…' : 'Send message'}
               </button>
-              {status ? (
+              {submitState === 'success' ? (
                 <p role="status" className="text-sm leading-relaxed text-spruce">
-                  {status}
+                  Thanks{senderName ? `, ${senderName}` : ''}. Your message was sent. I will get back to you soon.
+                </p>
+              ) : null}
+              {submitState === 'error' ? (
+                <p role="alert" className="text-sm leading-relaxed text-ink">
+                  The message could not be sent from this page. Please email{' '}
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="font-medium text-spruce underline decoration-spruce/40 underline-offset-4 hover:decoration-spruce"
+                  >
+                    {profile.email}
+                  </a>
+                  .
                 </p>
               ) : null}
             </div>

@@ -54,12 +54,12 @@ const Hero = () => {
               {profile.tagline}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a className="hero-item btn-light" href="#projects">
-                View Projects
+              <a className="hero-item btn-light" href="#contact">
+                Start a Project
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="hero-item btn-light-ghost" href="#contact">
-                Contact
+              <a className="hero-item btn-light-ghost" href="#projects">
+                View Projects
               </a>
               <a
                 className="hero-item btn-light-ghost"
@@ -93,7 +93,7 @@ const Hero = () => {
             <p className="mt-2 text-lg text-paper/90">{profile.company}</p>
             <p className="mt-1 text-sm text-paper/80">{profile.period}</p>
             <p className="mt-6 border-t border-paper/15 pt-6 text-sm leading-relaxed text-paper/75">
-              Full stack client work across React, Next.js, PHP, WordPress, and Node.js.
+              Available for remote hourly and project-based work, alongside current full stack client projects.
             </p>
           </aside>
         </div>

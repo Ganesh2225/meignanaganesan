@@ -41,8 +41,9 @@ const Section = ({ id, eyebrow, title, description, children, tight = false }) =
         if (lift) {
           gsap.to(el, { y: -4, duration: 0.28, ease: 'power2.out', overwrite: 'auto' })
         } else {
+          const isDark = document.documentElement.classList.contains('dark')
           gsap.to(el, {
-            backgroundColor: 'rgba(15, 92, 64, 0.05)',
+            backgroundColor: isDark ? 'rgba(78, 194, 149, 0.07)' : 'rgba(15, 92, 64, 0.05)',
             duration: 0.25,
             overwrite: 'auto',
           })
@@ -54,9 +55,10 @@ const Section = ({ id, eyebrow, title, description, children, tight = false }) =
           gsap.to(el, { y: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' })
         } else {
           gsap.to(el, {
-            backgroundColor: 'rgba(15, 92, 64, 0)',
+            backgroundColor: 'rgba(0, 0, 0, 0)',
             duration: 0.3,
             overwrite: 'auto',
+            onComplete: () => gsap.set(el, { clearProps: 'backgroundColor' }),
           })
         }
       }

@@ -8,6 +8,50 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --color-paper: 243 240 232;
+  --color-paper-card: 255 252 248;
+  --color-paper-deep: 231 225 214;
+  --color-ink: 22 26 23;
+  --color-ink-soft: 44 51 46;
+  --color-hero: 18 22 20;
+  --color-muted: 74 69 62;
+  --color-spruce: 15 92 64;
+  --color-spruce-dark: 12 73 51;
+  --color-spruce-soft: 231 243 236;
+  --color-line: 224 217 204;
+  --color-error: 180 35 24;
+
+  --color-btn-primary-bg: #0f5c40;
+  --color-btn-primary-hover: #0c4933;
+  --color-btn-primary-text: #f3f0e8;
+
+  --shadow-card: 0 1px 2px rgba(22, 26, 23, 0.04), 0 16px 40px rgba(22, 26, 23, 0.05);
+  --focus-ring: #0f5c40;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color-paper: 16 20 18;
+  --color-paper-card: 23 29 26;
+  --color-paper-deep: 32 41 37;
+  --color-ink: 243 240 232;
+  --color-ink-soft: 216 211 201;
+  --color-hero: 12 16 14;
+  --color-muted: 183 178 168;
+  --color-spruce: 78 194 149;
+  --color-spruce-dark: 61 174 130;
+  --color-spruce-soft: 22 45 36;
+  --color-line: 39 49 44;
+  --color-error: 248 113 113;
+
+  --color-btn-primary-bg: #4ec295;
+  --color-btn-primary-hover: #66d2a8;
+  --color-btn-primary-text: #101412;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.32);
+  --focus-ring: #4ec295;
 }
 
 * {
@@ -21,11 +65,17 @@ body,
 }
 
 body {
-  @apply m-0 bg-paper font-sans text-ink antialiased;
+  @apply m-0 bg-paper font-sans text-ink antialiased transition-colors duration-200;
   background-image:
     radial-gradient(ellipse 80% 50% at 0% -10%, rgba(15, 92, 64, 0.06), transparent 50%),
     radial-gradient(ellipse 60% 40% at 100% 0%, rgba(166, 124, 66, 0.07), transparent 46%);
   background-attachment: fixed;
+}
+
+html.dark body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 0% -10%, rgba(78, 194, 149, 0.08), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(246, 231, 208, 0.04), transparent 46%);
 }
 
 a {
@@ -33,7 +83,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #0f5c40;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -50,7 +100,7 @@ textarea {
 input:focus-visible,
 textarea:focus-visible {
   outline-offset: 2px;
-  border-color: #0f5c40;
+  border-color: var(--focus-ring);
 }
 
 ::selection {
@@ -58,15 +108,24 @@ textarea:focus-visible {
   color: #10241c;
 }
 
+html.dark ::selection {
+  background: rgba(78, 194, 149, 0.28);
+  color: #f3f0e8;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
   top: 0;
   z-index: 80;
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
   transform: translateY(-140%);
   border-radius: 0.5rem;
-  background: #0f5c40;
-  color: #f3f0e8;
+  background: var(--color-btn-primary-bg);
+  color: var(--color-btn-primary-text);
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -90,15 +149,21 @@ textarea:focus-visible {
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-spruce px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-spruce-dark;
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition;
+    background-color: var(--color-btn-primary-bg);
+    color: var(--color-btn-primary-text);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-btn-primary-hover);
   }
 
   .btn-light {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-white;
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg bg-[#f3f0e8] px-5 py-2.5 text-sm font-semibold text-[#161a17] transition hover:bg-white;
   }
 
   .btn-light-ghost {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-paper/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-paper/10;
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-[#f3f0e8]/30 bg-transparent px-5 py-2.5 text-sm font-semibold text-[#f3f0e8] transition hover:bg-[#f3f0e8]/10;
   }
 
   .band-lines {
@@ -134,10 +199,5 @@ textarea:focus-visible {
 
   body {
     background: white;
-  }
-
-  a[href^='http']::after {
-    content: ' (' attr(href) ')';
-    font-size: 0.85em;
   }
 }

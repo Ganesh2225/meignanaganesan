@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
@@ -9,28 +10,29 @@ export default {
       },
       colors: {
         ink: {
-          DEFAULT: '#161a17',
-          soft: '#2c332e',
+          DEFAULT: 'rgb(var(--color-ink) / <alpha-value>)',
+          soft: 'rgb(var(--color-ink-soft) / <alpha-value>)',
         },
-        hero: '#121614',
+        hero: 'rgb(var(--color-hero) / <alpha-value>)',
         paper: {
-          DEFAULT: '#f3f0e8',
-          card: '#fffcf8',
-          deep: '#e7e1d6',
+          DEFAULT: 'rgb(var(--color-paper) / <alpha-value>)',
+          card: 'rgb(var(--color-paper-card) / <alpha-value>)',
+          deep: 'rgb(var(--color-paper-deep) / <alpha-value>)',
         },
         spruce: {
-          DEFAULT: '#0f5c40',
-          dark: '#0c4933',
-          soft: '#e7f3ec',
+          DEFAULT: 'rgb(var(--color-spruce) / <alpha-value>)',
+          dark: 'rgb(var(--color-spruce-dark) / <alpha-value>)',
+          soft: 'rgb(var(--color-spruce-soft) / <alpha-value>)',
         },
         brass: {
           light: '#f6e7d0',
         },
-        muted: '#4a453e',
-        line: '#e0d9cc',
+        muted: 'rgb(var(--color-muted) / <alpha-value>)',
+        line: 'rgb(var(--color-line) / <alpha-value>)',
+        error: 'rgb(var(--color-error) / <alpha-value>)',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(22, 26, 23, 0.04), 0 16px 40px rgba(22, 26, 23, 0.05)',
+        card: 'var(--shadow-card)',
       },
       maxWidth: {
         shell: '72rem',

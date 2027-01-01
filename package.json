@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "framer-motion": "^15.1.0",
-    "gsap": "^3.14.2",
     "lucide-react": "^0.559.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

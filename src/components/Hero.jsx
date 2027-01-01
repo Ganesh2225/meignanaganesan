@@ -1,142 +1,223 @@
 import { motion as Motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, Code2, Download, FolderKanban, Globe, Sparkles } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Download,
+  ExternalLink,
+  Mail,
+  MapPin,
+} from 'lucide-react'
 import { profile, stats } from '../data'
 
-const coreStack = ['React', 'Next.js', 'Node.js', 'PHP', 'WordPress', 'Shopify', 'AI Automation']
+const showcasePreviews = [
+  {
+    title: 'Reef Haven',
+    tag: 'Shopify · 1,500+ Products',
+    image: '/projects/reef-haven.webp',
+    alt: 'Reef Haven Australian aquarium Shopify store preview',
+    url: 'https://reefhaven.com.au/',
+  },
+  {
+    title: 'bagobag.com',
+    tag: 'B2B E-commerce · Europe',
+    image: '/projects/bagobag.webp',
+    alt: 'bagobag.com B2B custom printed bags storefront preview',
+    url: 'https://bagobag.com/',
+  },
+  {
+    title: 'co.health',
+    tag: 'Healthcare Platform',
+    image: '/projects/co-health.webp',
+    alt: 'co.health digital healthcare directory preview',
+    url: 'https://co.health/',
+  },
+  {
+    title: 'freshisbest.com',
+    tag: 'WordPress · WooCommerce',
+    image: '/projects/fresh-is-best.webp',
+    alt: 'freshisbest.com pet food WooCommerce storefront preview',
+    url: 'https://freshisbest.com/',
+  },
+]
 
-const Hero = () => {
+export default function Hero() {
+  const [featured, ...secondary] = showcasePreviews
+
   return (
     <section
-      id="home"
-      className="relative scroll-mt-24 overflow-hidden border-b border-slate-400/10 py-16 sm:py-24 lg:py-28"
+      id="top"
+      className="relative overflow-hidden pb-12 pt-8 sm:pb-20 sm:pt-16"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="grid-pattern absolute inset-0 opacity-50" />
-        <Motion.div
-          animate={{ y: [0, -14, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-indigo/20 blur-3xl"
-        />
-        <Motion.div
-          animate={{ y: [0, 12, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-brand-cyan/15 blur-3xl"
-        />
-      </div>
+      <div
+        className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-brand-indigo/15 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-brand-violet/15 blur-3xl"
+        aria-hidden="true"
+      />
 
       <div className="shell relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)] lg:gap-14">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <Motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold text-emerald-300 sm:text-sm">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-brand-indigo/35 bg-brand-indigo/10 px-3.5 py-1.5 text-xs font-medium text-indigo-200">
+              <span className="h-2 w-2 rounded-full bg-brand-cyan" aria-hidden="true" />
               {profile.availability}
             </div>
 
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink-primary sm:text-5xl lg:text-6xl">
-              {profile.name}
-            </h1>
-
-            <p className="mt-4 font-display text-lg font-semibold text-brand-violet sm:text-xl lg:text-2xl">
-              {profile.title}
+            <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-ink-secondary sm:mt-5 sm:text-base">
+              <span className="text-ink-primary">{profile.name}</span>
+              <span className="text-brand-violet" aria-hidden="true">·</span>
+              <span className="bg-gradient-to-r from-brand-indigoLight to-brand-violet bg-clip-text text-transparent">
+                {profile.title}
+              </span>
             </p>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+            <h1 className="mt-2.5 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-ink-primary sm:text-5xl lg:text-[3.1rem]">
+              {profile.heroHeading}
+            </h1>
+
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-secondary sm:mt-5 sm:text-lg">
               {profile.headline}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href="#contact" className="btn-primary px-6">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <a href="#contact-form" className="btn-primary w-full sm:w-auto">
                 Hire Me
-                <ArrowRight size={18} aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href="#projects" className="btn-secondary px-6">
-                <FolderKanban size={18} className="text-brand-cyan" aria-hidden="true" />
+              <a href="#projects" className="btn-secondary w-full sm:w-auto">
                 View Projects
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#contact" className="btn-secondary w-full sm:w-auto">
+                <Mail className="h-4 w-4 text-brand-indigoLight" aria-hidden="true" />
+                Contact
               </a>
               <a
                 href={profile.resume}
-                download="Meignanaganesan_S_Resume.pdf"
-                className="btn-secondary px-5"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-400/15 bg-navy-surface/70 px-4 py-2.5 text-sm font-medium text-ink-secondary transition hover:border-brand-violet/40 hover:text-ink-primary sm:w-auto"
               >
-                <Download size={18} className="text-brand-violet" aria-hidden="true" />
-                Download Resume
-                <span className="sr-only"> PDF</span>
+                <Download className="h-4 w-4 text-brand-violet" aria-hidden="true" />
+                Resume
               </a>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {stats.map((stat) => (
-                <div key={stat.label} className="glass-card px-4 py-4">
-                  <p className="font-display text-2xl font-bold text-ink-primary">{stat.value}</p>
-                  <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">{stat.label}</p>
+            <div className="mt-7 grid grid-cols-3 gap-2.5 sm:mt-8 sm:max-w-lg sm:gap-3">
+              {stats.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-slate-400/15 bg-navy-surface/80 px-3 py-2.5 sm:px-3.5 sm:py-3"
+                >
+                  <p className="font-display text-base font-bold text-ink-primary sm:text-xl">
+                    {item.value}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-ink-muted sm:text-xs">
+                    {item.label}
+                  </p>
                 </div>
               ))}
             </div>
           </Motion.div>
 
-          <Motion.aside
-            initial={{ opacity: 0, y: 24 }}
+          <Motion.div
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
-            className="glass-card relative overflow-hidden p-6 sm:p-7"
+            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+            className="lg:col-span-5"
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-cyan"
-            />
+            <div className="glass-card relative overflow-hidden p-4 sm:p-5">
+              <div
+                className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-indigo/25 blur-2xl"
+                aria-hidden="true"
+              />
 
-            <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">
-                <Sparkles size={15} aria-hidden="true" />
-                Current Role
-              </span>
-              <span className="rounded-full border border-slate-400/20 bg-navy-elevated px-3 py-1 text-xs font-medium text-ink-secondary">
-                {profile.period}
-              </span>
-            </div>
+              <div className="relative flex items-center justify-between gap-2 pb-3">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand-indigoLight">
+                  <Briefcase className="h-3.5 w-3.5 text-brand-violet" aria-hidden="true" />
+                  Selected Client Work
+                </span>
+                <a
+                  href="#projects"
+                  className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-ink-secondary transition hover:text-brand-indigoLight"
+                >
+                  All 8 projects
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
 
-            <p className="mt-5 font-display text-2xl font-bold text-ink-primary">{profile.role}</p>
-            <p className="mt-1 text-base font-medium text-brand-violet">{profile.company}</p>
+              <a
+                href={featured.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block overflow-hidden rounded-xl border border-slate-400/20 bg-navy-elevated"
+              >
+                <div className="flex items-center justify-between border-b border-slate-400/15 bg-navy/85 px-3 py-1.5">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-slate-500/70" />
+                    <span className="h-2 w-2 rounded-full bg-slate-500/70" />
+                    <span className="h-2 w-2 rounded-full bg-slate-500/70" />
+                  </div>
+                  <span className="text-[11px] font-medium text-ink-muted">
+                    {featured.title} · {featured.tag}
+                  </span>
+                  <ExternalLink className="h-3 w-3 text-brand-indigoLight transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </div>
+                <img
+                  src={featured.image}
+                  alt={featured.alt}
+                  width={800}
+                  height={500}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                />
+              </a>
 
-            <ul className="mt-5 space-y-3 border-t border-slate-400/15 pt-5 text-sm text-ink-secondary">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-brand-cyan" aria-hidden="true" />
-                <span>Delivered production web &amp; e-commerce sites for clients in Europe &amp; Australia.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Globe size={17} className="mt-0.5 shrink-0 text-brand-violet" aria-hidden="true" />
-                <span>Remote collaboration across international time zones (based in India, IST).</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Code2 size={17} className="mt-0.5 shrink-0 text-brand-indigoLight" aria-hidden="true" />
-                <span>Clean React, Next.js, Node.js, PHP, WordPress &amp; AI workflow delivery.</span>
-              </li>
-            </ul>
-
-            <div className="mt-6 border-t border-slate-400/15 pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                Core Stack
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {coreStack.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-lg border border-slate-400/20 bg-navy-elevated px-2.5 py-1 text-xs font-medium text-ink-primary"
+              <div className="mt-3 grid grid-cols-3 gap-2.5">
+                {secondary.map((item) => (
+                  <a
+                    key={item.title}
+                    href="#projects"
+                    className="group overflow-hidden rounded-lg border border-slate-400/15 bg-navy-elevated/80 transition hover:border-brand-indigo/50"
                   >
-                    {item}
-                  </li>
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      width={800}
+                      height={500}
+                      loading="eager"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                    />
+                    <p className="truncate px-2 py-1.5 text-[11px] font-semibold text-ink-secondary group-hover:text-ink-primary">
+                      {item.title}
+                    </p>
+                  </a>
                 ))}
-              </ul>
+              </div>
+
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-400/10 pt-3 text-xs text-ink-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-brand-violet" aria-hidden="true" />
+                  Remote · IST (EU, UK, AU &amp; US friendly)
+                </span>
+                <span className="font-medium text-ink-secondary">
+                  {profile.company}
+                </span>
+              </div>
             </div>
-          </Motion.aside>
+          </Motion.div>
         </div>
       </div>
     </section>
   )
 }
-
-export default Hero

@@ -1,9 +1,9 @@
 import { motion as Motion } from 'framer-motion'
-import { Bot, Cloud, Database, Monitor, Server, Workflow } from 'lucide-react'
+import { Bot, Cloud, Database, Monitor, Server } from 'lucide-react'
 import Section from './Section'
 import { skillGroups } from '../data'
 
-const icons = {
+const iconMap = {
   monitor: Monitor,
   server: Server,
   database: Database,
@@ -12,55 +12,51 @@ const icons = {
 }
 
 const accentStyles = {
-  indigo: 'border-brand-indigo/30 bg-brand-indigo/15 text-brand-indigoLight',
-  violet: 'border-brand-violet/30 bg-brand-violet/15 text-brand-violet',
-  cyan: 'border-brand-cyan/30 bg-brand-cyan/15 text-brand-cyan',
+  indigo: 'border-brand-indigo/30 bg-brand-indigo/10 text-brand-indigoLight',
+  violet: 'border-brand-violet/30 bg-brand-violet/10 text-brand-violet',
+  cyan: 'border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan',
 }
 
-const Skills = () => {
+export default function Skills() {
   return (
     <Section
       id="skills"
-      eyebrow="Skills & Stack"
-      title="Technologies I ship production work with."
-      description="Organized across frontend, backend, databases, cloud/CMS platforms, and AI workflow automation."
+      eyebrow="Technical Stack"
+      title="Technologies I build with every day"
+      subtitle="Focused on reliable, well-supported frameworks, databases, CMS platforms, and workflow automation tools."
     >
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group, idx) => {
-          const Icon = icons[group.icon] || Monitor
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group, index) => {
+          const Icon = iconMap[group.icon] || Monitor
+          const badgeClass = accentStyles[group.accent] || accentStyles.indigo
+
           return (
             <Motion.article
               key={group.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              whileHover={{ y: -3 }}
-              className="glass-card flex flex-col p-6 transition-colors hover:border-brand-cyan/40"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: index * 0.04, ease: 'easeOut' }}
+              className="glass-card p-5 transition duration-200 hover:border-brand-indigo/40 sm:p-6"
             >
-              <div className="flex items-center gap-3.5">
-                <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${accentStyles[group.accent] || accentStyles.indigo}`}
+              <div className="flex items-center gap-3">
+                <div
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl border ${badgeClass}`}
                 >
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                <h3 className="font-display text-lg font-bold text-ink-primary">{group.title}</h3>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="font-display text-base font-bold text-ink-primary">
+                  {group.title}
+                </h3>
               </div>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${group.title} skills`}>
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-lg border border-slate-400/20 bg-navy-elevated px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:border-brand-violet/45 hover:text-ink-primary"
+                    className="rounded-lg border border-slate-400/15 bg-navy/75 px-3 py-1.5 text-xs font-medium text-ink-secondary transition hover:border-brand-indigo/45 hover:text-ink-primary"
                   >
-                    {item === 'n8n (workflow automation)' ? (
-                      <span className="inline-flex items-center gap-1.5">
-                        <Workflow size={15} className="shrink-0 text-brand-cyan" aria-hidden="true" />
-                        {item}
-                      </span>
-                    ) : (
-                      item
-                    )}
+                    {item}
                   </li>
                 ))}
               </ul>
@@ -71,5 +67,3 @@ const Skills = () => {
     </Section>
   )
 }
-
-export default Skills

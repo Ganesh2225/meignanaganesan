@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
         navy: {
@@ -31,7 +31,7 @@ export default {
       },
       boxShadow: {
         glass: '0 8px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-        glow: '0 0 0 1px rgba(99, 102, 241, 0.25), 0 16px 40px rgba(99, 102, 241, 0.16)',
+        glow: '0 0 0 1px rgba(99, 102, 241, 0.28), 0 16px 40px rgba(99, 102, 241, 0.18)',
       },
     },
   },

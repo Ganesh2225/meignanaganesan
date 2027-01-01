@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { motion as Motion } from 'framer-motion'
 import {
-  ArrowUpRight,
+  ArrowRight,
   CalendarCheck,
-  Check,
+  CheckCircle2,
   ClipboardList,
+  ExternalLink,
   Fish,
-  Globe,
   HeartPulse,
   PawPrint,
   QrCode,
@@ -16,7 +16,13 @@ import {
 import Section from './Section'
 import { projects } from '../data'
 
-const icons = {
+const filters = [
+  { id: 'All', label: 'All Projects' },
+  { id: 'E-commerce & Web', label: 'E-commerce & Web' },
+  { id: 'MERN Business Apps', label: 'MERN Business Apps' },
+]
+
+const projectIcons = {
   fish: Fish,
   store: Store,
   health: HeartPulse,
@@ -27,12 +33,10 @@ const icons = {
   tasks: ClipboardList,
 }
 
-const categories = ['All', 'E-commerce & Web', 'MERN Business Apps']
-
-const Projects = () => {
+export default function Projects() {
   const [selected, setSelected] = useState('All')
 
-  const visibleProjects =
+  const filtered =
     selected === 'All'
       ? projects
       : projects.filter((project) => project.category === selected)
@@ -40,33 +44,38 @@ const Projects = () => {
   return (
     <Section
       id="projects"
-      eyebrow="Featured Projects"
-      title="Real client websites and production business applications."
-      description="All 8 projects delivered across e-commerce storefronts, healthcare platforms, marketplaces, and internal MERN operations."
+      eyebrow="Selected Work"
+      title="Production client websites & business applications"
+      subtitle="Real e-commerce storefronts, healthcare platforms, marketplaces, and custom MERN business apps delivered for clients in Europe, Australia, and India."
     >
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-        {categories.map((cat) => {
-          const active = selected === cat
+      <div
+        className="mb-6 flex flex-wrap gap-2 sm:mb-8"
+        role="group"
+        aria-label="Filter projects by category"
+      >
+        {filters.map((filter) => {
+          const isActive = selected === filter.id
           const count =
-            cat === 'All'
+            filter.id === 'All'
               ? projects.length
-              : projects.filter((p) => p.category === cat).length
+              : projects.filter((p) => p.category === filter.id).length
+
           return (
             <button
-              key={cat}
+              key={filter.id}
               type="button"
-              aria-pressed={active}
-              onClick={() => setSelected(cat)}
-              className={`inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${
-                active
+              aria-pressed={isActive}
+              onClick={() => setSelected(filter.id)}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition sm:px-4 sm:text-sm ${
+                isActive
                   ? 'border-brand-indigo bg-brand-indigoStrong text-white shadow-glow'
-                  : 'border-slate-400/20 bg-navy-surface text-ink-secondary hover:border-brand-cyan/50 hover:text-ink-primary'
+                  : 'border-slate-400/20 bg-navy-surface/80 text-ink-secondary hover:border-brand-violet/50 hover:text-ink-primary'
               }`}
             >
-              <span>{cat}</span>
+              {filter.label}
               <span
                 className={`rounded-md px-1.5 py-0.5 text-xs ${
-                  active ? 'bg-navy/50 text-white' : 'bg-navy-elevated text-ink-muted'
+                  isActive ? 'bg-white/20 text-white' : 'bg-navy-elevated text-ink-muted'
                 }`}
               >
                 {count}
@@ -76,21 +85,32 @@ const Projects = () => {
         })}
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {visibleProjects.map((project, index) => {
-          const Icon = icons[project.icon] || Globe
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((project, index) => {
+          const Icon = projectIcons[project.icon] || Store
+
           return (
             <Motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.4, delay: (index % 2) * 0.06 }}
-              whileHover={{ y: -4 }}
-              className="glass-card group flex h-full flex-col overflow-hidden transition-colors hover:border-brand-indigo/40"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: index * 0.03, ease: 'easeOut' }}
+              className="glass-card group flex flex-col overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:border-brand-indigo/45"
             >
               {project.image ? (
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-400/15 bg-navy-elevated">
+                <div className="relative overflow-hidden border-b border-slate-400/15 bg-navy-elevated">
+                  <div
+                    className="flex items-center gap-1.5 border-b border-slate-400/10 bg-navy/80 px-3 py-1.5"
+                    aria-hidden="true"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-slate-500/60" />
+                    <span className="h-2 w-2 rounded-full bg-slate-500/60" />
+                    <span className="h-2 w-2 rounded-full bg-slate-500/60" />
+                    <span className="ml-1.5 truncate text-[11px] font-medium text-ink-muted">
+                      {project.url?.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                    </span>
+                  </div>
                   <img
                     src={project.image}
                     alt={project.imageAlt}
@@ -98,100 +118,94 @@ const Projects = () => {
                     height={500}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"
-                  />
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200/20 bg-navy/85 px-3 py-1 text-xs font-semibold text-brand-cyan backdrop-blur-md">
-                    <Icon size={13} aria-hidden="true" />
-                    {project.kind}
-                  </span>
                 </div>
               ) : (
                 <div
-                  className={`relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-slate-400/15 bg-gradient-to-br ${project.accent || 'from-brand-indigo/25 via-brand-violet/15 to-navy-elevated'} p-6`}
+                  className={`relative flex h-32 items-center gap-3.5 overflow-hidden border-b border-slate-400/15 bg-gradient-to-br ${project.accent} p-4 sm:h-36 sm:p-5`}
                 >
-                  <div aria-hidden="true" className="grid-pattern absolute inset-0 opacity-60" />
-                  <div className="relative flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/20 bg-navy/80 px-3 py-1 text-xs font-semibold text-brand-cyan">
-                      <Icon size={13} aria-hidden="true" />
-                      {project.kind}
-                    </span>
-                    <span className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-ink-secondary">
-                      {project.domain}
-                    </span>
+                  <div className="grid-pattern pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+                  <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-navy/75 text-brand-indigoLight shadow-glass backdrop-blur-md">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <div className="relative flex items-end justify-between gap-4">
-                    <div>
-                      <p className="font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-                        {project.title}
-                      </p>
-                      <p className="mt-1 text-xs font-medium text-ink-secondary">
-                        {project.category}
-                      </p>
-                    </div>
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300/20 bg-navy/75 text-brand-violet">
-                      <Icon size={22} aria-hidden="true" />
-                    </span>
+                  <div className="relative min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-indigo-200">
+                      {project.category}
+                    </p>
+                    <p className="mt-0.5 truncate font-display text-sm font-bold text-ink-primary sm:text-base">
+                      {project.domain}
+                    </p>
                   </div>
                 </div>
               )}
 
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl font-bold text-ink-primary sm:text-2xl">
-                    {project.title}
-                  </h3>
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-indigo/30 bg-brand-indigo/10 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-200">
+                    {project.kind}
+                  </span>
+                  {project.url && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-cyan">
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" aria-hidden="true" />
+                      Live
+                    </span>
+                  )}
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                <h3 className="mt-2.5 font-display text-lg font-bold text-ink-primary">
+                  {project.title}
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {project.description}
                 </p>
 
-                {project.features?.length ? (
-                  <ul className="mt-4 space-y-2 text-xs text-ink-secondary sm:text-sm">
-                    {project.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <Check
-                          size={15}
-                          className="mt-0.5 shrink-0 text-brand-cyan"
-                          aria-hidden="true"
-                        />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {project.tech.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-lg border border-brand-indigo/30 bg-brand-indigo/15 px-2.5 py-1 text-xs font-medium text-ink-primary"
-                    >
-                      {item}
+                <ul className="mt-3.5 space-y-1.5 border-t border-slate-400/10 pt-3.5 text-xs text-ink-secondary">
+                  {project.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <CheckCircle2
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-violet"
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3 pt-1">
+                <ul
+                  className="mt-4 flex flex-wrap gap-1.5"
+                  aria-label={`${project.title} technologies`}
+                >
+                  {project.tech.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-lg border border-slate-400/15 bg-navy/70 px-2.5 py-1 text-xs font-medium text-ink-muted"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-auto pt-4">
                   {project.url ? (
                     <a
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-secondary mt-auto px-4"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-brand-indigo/35 bg-brand-indigo/10 px-4 py-2 text-sm font-semibold text-indigo-200 transition hover:border-brand-indigo hover:bg-brand-indigoStrong hover:text-white"
                     >
                       Visit Live Site
-                      <span className="sr-only"> {project.title} (opens in a new tab)</span>
-                      <ArrowUpRight size={16} className="text-brand-cyan" aria-hidden="true" />
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </a>
                   ) : (
-                    <span className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-400/20 bg-navy-elevated/70 px-3.5 text-xs font-medium text-ink-muted">
-                      Private client business application
-                    </span>
+                    <a
+                      href="#contact-form"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-400/20 bg-navy-elevated/80 px-4 py-2 text-sm font-semibold text-ink-secondary transition hover:border-brand-violet/50 hover:text-ink-primary"
+                    >
+                      Build a Similar App
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
                   )}
                 </div>
               </div>
@@ -202,5 +216,3 @@ const Projects = () => {
     </Section>
   )
 }
-
-export default Projects

@@ -1,75 +1,73 @@
-import { Github, Linkedin, Mail, MessageCircle } from 'lucide-react'
+import { ArrowUp, Github, Linkedin } from 'lucide-react'
 import { profile } from '../data'
 
-const footerNav = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Services', href: '#services' },
-  { label: 'Contact', href: '#contact' },
-]
-
-const socials = [
-  { label: 'GitHub', href: profile.github, icon: Github, external: true },
-  { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin, external: true },
-  { label: 'WhatsApp', href: profile.whatsappHref, icon: MessageCircle, external: true },
-  { label: 'Email', href: `mailto:${profile.email}`, icon: Mail, external: false },
-]
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="border-t border-slate-400/15 bg-navy-surface/70">
-      <div className="shell flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between">
+    <footer className="border-t border-slate-400/10 bg-navy-surface/60 py-10">
+      <div className="shell flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div>
-          <p className="font-display text-lg font-bold text-ink-primary">{profile.name}</p>
-          <p className="mt-1 max-w-md text-sm text-ink-secondary">
-            Full-Stack Developer | Web Developer · Remote (IST)
+          <p className="font-display text-base font-bold text-ink-primary">
+            {profile.name}
+          </p>
+          <p className="mt-1 text-xs text-ink-muted">
+            {profile.title} · © {new Date().getFullYear()} All rights reserved.
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-1">
-          {footerNav.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 text-sm font-medium text-ink-secondary transition hover:bg-white/5 hover:text-ink-primary"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-ink-secondary" aria-label="Footer links">
+          <a
+            href="#services"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 transition hover:text-brand-indigoLight"
+          >
+            Services
+          </a>
+          <a
+            href="#projects"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 transition hover:text-brand-indigoLight"
+          >
+            Projects
+          </a>
+          <a
+            href="#ai-automation"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 transition hover:text-brand-indigoLight"
+          >
+            AI Automation
+          </a>
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 transition hover:text-brand-indigoLight"
+          >
+            Resume
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-400/15 bg-navy/70 text-ink-secondary transition hover:border-brand-indigo/50 hover:text-brand-indigoLight"
+          >
+            <Linkedin className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-400/15 bg-navy/70 text-ink-secondary transition hover:border-brand-indigo/50 hover:text-brand-indigoLight"
+          >
+            <Github className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-400/15 bg-navy/70 text-ink-secondary transition hover:border-brand-violet/50 hover:text-brand-violet"
+          >
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+          </a>
         </nav>
-
-        <div className="flex items-center gap-2">
-          {socials.map((item) => {
-            const Icon = item.icon
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                aria-label={item.label}
-                {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-400/20 bg-navy-elevated text-ink-secondary transition hover:border-brand-cyan/60 hover:text-brand-cyan"
-              >
-                <Icon size={18} aria-hidden="true" />
-              </a>
-            )
-          })}
-        </div>
-      </div>
-
-      <div className="shell flex flex-col gap-2 border-t border-slate-400/15 py-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-        <a
-          href={profile.resume}
-          download="Meignanaganesan_S_Resume.pdf"
-          className="inline-flex min-h-[44px] items-center text-xs font-medium text-ink-secondary underline decoration-slate-500 underline-offset-4 transition hover:text-brand-cyan"
-        >
-          Download Resume (PDF)
-        </a>
       </div>
     </footer>
   )
 }
-
-export default Footer

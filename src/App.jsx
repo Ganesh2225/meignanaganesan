@@ -1,11 +1,12 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Services from './components/Services'
+import Projects from './components/Projects'
+import AiAutomation from './components/AiAutomation'
 import About from './components/About'
 import Experience from './components/Experience'
-import Projects from './components/Projects'
 import Skills from './components/Skills'
-import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -19,11 +20,12 @@ function App() {
         <Navbar />
         <main id="main">
           <Hero />
+          <Services />
+          <Projects />
+          <AiAutomation />
           <About />
           <Experience />
-          <Projects />
           <Skills />
-          <Services />
           <Contact />
         </main>
         <Footer />

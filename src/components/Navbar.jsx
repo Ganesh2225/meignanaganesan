@@ -1,203 +1,173 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-import {
-  ArrowRight,
-  Briefcase,
-  Code2,
-  FolderKanban,
-  Layers,
-  Mail,
-  Menu,
-  User,
-  X,
-} from 'lucide-react'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { profile } from '../data'
 
-const navLinks = [
-  { label: 'About', href: '#about', icon: User },
-  { label: 'Experience', href: '#experience', icon: Briefcase },
-  { label: 'Projects', href: '#projects', icon: FolderKanban },
-  { label: 'Skills', href: '#skills', icon: Code2 },
-  { label: 'Services', href: '#services', icon: Layers },
-  { label: 'Contact', href: '#contact', icon: Mail },
+const links = [
+  { href: '#services', label: 'Services' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#ai-automation', label: 'AI Automation' },
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
 ]
 
-const Navbar = () => {
-  const [open, setOpen] = useState(false)
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('')
-  const menuBtnRef = useRef(null)
-  const drawerRef = useRef(null)
+  const toggleRef = useRef(null)
 
   useEffect(() => {
-    const sections = navLinks
-      .map((link) => document.querySelector(link.href))
+    const sections = links
+      .map((l) => document.querySelector(l.href))
       .filter(Boolean)
+
+    if (!sections.length) return undefined
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target?.id) {
-          setActive(`#${visible.target.id}`)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]?.target?.id) {
+          setActive(`#${visible[0].target.id}`)
         }
       },
-      { rootMargin: '-88px 0px -65% 0px', threshold: [0, 0.15, 0.35] },
+      { rootMargin: '-25% 0px -60% 0px', threshold: [0.1, 0.35, 0.6] },
     )
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    sections.forEach((sec) => observer.observe(sec))
+    const onScroll = () => {
+      if (window.scrollY < 180) setActive('')
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   useEffect(() => {
-    if (!open) return undefined
-
-    const drawer = drawerRef.current
-    const focusables = drawer?.querySelectorAll('a, button')
-    focusables?.[0]?.focus()
-
+    if (!menuOpen) return undefined
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setOpen(false)
-        menuBtnRef.current?.focus()
-        return
-      }
-      if (event.key === 'Tab' && focusables?.length) {
-        const first = focusables[0]
-        const last = focusables[focusables.length - 1]
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault()
-          last.focus()
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault()
-          first.focus()
-        }
+        setMenuOpen(false)
+        toggleRef.current?.focus()
       }
     }
-
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open])
+  }, [menuOpen])
 
-  const close = () => setOpen(false)
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-400/15 bg-navy/85 backdrop-blur-xl">
-      <div className="shell flex items-center justify-between gap-3 py-3">
+    <header className="sticky top-0 z-50 border-b border-slate-400/10 bg-navy/85 backdrop-blur-xl">
+      <div className="shell flex min-h-[4.25rem] items-center justify-between gap-3 py-2">
         <a
-          href="#home"
-          onClick={close}
-          className="flex min-h-[44px] min-w-[44px] items-center gap-3 rounded-xl pr-1"
+          href="#top"
+          className="inline-flex min-h-[44px] items-center gap-2.5 font-display text-sm font-bold tracking-tight text-ink-primary transition hover:text-brand-indigoLight sm:text-base"
         >
           <span
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-indigoStrong to-brand-violet text-xs font-extrabold text-white shadow-glow"
             aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-indigo via-brand-violet to-brand-cyan font-display text-sm font-extrabold text-white shadow-glow"
           >
             MS
           </span>
-          <span className="min-w-0">
-            <span className="block truncate font-display text-sm font-bold tracking-tight text-ink-primary sm:text-base">
-              {profile.name}
-            </span>
-            <span className="hidden text-xs text-ink-muted sm:block">
-              Full-Stack &amp; AI Developer
-            </span>
-          </span>
+          <span className="leading-tight">{profile.name}</span>
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-          {navLinks.map((link) => {
-            const isActive = active === link.href
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary navigation">
+          {links.map((link) => {
+            const isCurrent = active === link.href
             return (
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={isActive ? 'location' : undefined}
-                className={`relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl px-3 text-sm font-medium transition ${
-                  isActive
-                    ? 'bg-brand-indigo/15 text-ink-primary'
-                    : 'text-ink-secondary hover:bg-white/5 hover:text-ink-primary'
+                className={`relative inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  isCurrent
+                    ? 'text-white'
+                    : 'text-ink-secondary hover:bg-slate-400/10 hover:text-ink-primary'
                 }`}
               >
-                {link.label}
-                {isActive ? (
-                  <span
+                {isCurrent && (
+                  <Motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-lg border border-brand-indigo/35 bg-brand-indigo/15"
                     aria-hidden="true"
-                    className="absolute inset-x-3 bottom-1.5 h-0.5 rounded-full bg-gradient-to-r from-brand-indigo to-brand-cyan"
                   />
-                ) : null}
+                )}
+                {link.label}
               </a>
             )
           })}
+          <a href="#contact-form" className="btn-primary ml-2.5 px-4 py-2 text-sm">
+            Hire Me
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a href="#contact" onClick={close} className="btn-primary shrink-0 whitespace-nowrap px-3.5 sm:px-4">
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <a href="#contact-form" className="btn-primary px-3.5 py-2 text-xs">
             Hire Me
-            <ArrowRight size={16} aria-hidden="true" />
           </a>
-
           <button
-            ref={menuBtnRef}
+            ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-400/20 bg-navy-surface text-ink-primary transition hover:border-brand-cyan/60 lg:hidden"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setOpen((value) => !value)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-400/20 bg-navy-elevated/90 text-ink-primary transition hover:border-brand-violet/60"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       <AnimatePresence>
-        {open ? (
-          <Motion.div
-            ref={drawerRef}
-            id="site-menu"
+        {menuOpen && (
+          <Motion.nav
+            id="mobile-nav"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-slate-400/15 bg-navy/95 backdrop-blur-xl lg:hidden"
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="overflow-hidden border-t border-slate-400/10 bg-navy-surface/95 backdrop-blur-xl lg:hidden"
           >
-            <nav className="shell flex flex-col gap-1 py-4" aria-label="Mobile">
-              {navLinks.map((link) => {
-                const Icon = link.icon
-                const isActive = active === link.href
+            <div className="shell flex flex-col gap-1 py-3">
+              {links.map((link) => {
+                const isCurrent = active === link.href
                 return (
                   <a
                     key={link.href}
                     href={link.href}
-                    aria-current={isActive ? 'location' : undefined}
-                    onClick={close}
-                    className={`flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-base font-medium transition ${
-                      isActive
-                        ? 'bg-brand-indigo/20 text-ink-primary'
-                        : 'text-ink-secondary hover:bg-white/5 hover:text-ink-primary'
+                    onClick={closeMenu}
+                    className={`inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium transition ${
+                      isCurrent
+                        ? 'bg-brand-indigo/15 text-white'
+                        : 'text-ink-secondary hover:bg-slate-400/10 hover:text-ink-primary'
                     }`}
                   >
-                    <Icon size={18} className="text-brand-cyan" aria-hidden="true" />
                     {link.label}
                   </a>
                 )
               })}
               <a
-                href={profile.resume}
-                download="Meignanaganesan_S_Resume.pdf"
-                onClick={close}
-                className="mt-2 flex min-h-[44px] items-center justify-center rounded-xl border border-brand-violet/35 bg-brand-violet/10 px-4 py-2.5 text-sm font-semibold text-brand-violet transition hover:bg-brand-violet/20"
+                href="#contact-form"
+                onClick={closeMenu}
+                className="btn-primary mt-2 w-full justify-center"
               >
-                Download Resume
-                <span className="sr-only"> PDF</span>
+                Hire Me
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-            </nav>
-          </Motion.div>
-        ) : null}
+            </div>
+          </Motion.nav>
+        )}
       </AnimatePresence>
     </header>
   )
 }
-
-export default Navbar

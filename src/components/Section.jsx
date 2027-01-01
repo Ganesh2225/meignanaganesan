@@ -1,37 +1,40 @@
 import { motion as Motion } from 'framer-motion'
 
-const Section = ({ id, eyebrow, title, description, children, className = '' }) => {
+export default function Section({ id, eyebrow, title, subtitle, children, className = '' }) {
   return (
-    <section id={id} className={`scroll-mt-24 py-16 sm:py-24 ${className}`}>
+    <section
+      id={id}
+      className={`scroll-mt-20 border-t border-slate-400/10 py-12 sm:py-20 ${className}`}
+    >
       <div className="shell">
-        {title ? (
-          <Motion.div
-            initial={{ opacity: 0, y: 18 }}
+        {(eyebrow || title || subtitle) && (
+          <Motion.header
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="mb-10 max-w-2xl sm:mb-14"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="mb-8 max-w-2xl sm:mb-12"
           >
-            {eyebrow ? (
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-cyan">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
+            {eyebrow && (
+              <p className="mb-2.5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-indigoLight">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-violet" aria-hidden="true" />
                 {eyebrow}
               </p>
-            ) : null}
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
-              {title}
-            </h2>
-            {description ? (
-              <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
-                {description}
+            )}
+            {title && (
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+                {title}
+              </h2>
+            )}
+            {subtitle && (
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:mt-3 sm:text-base">
+                {subtitle}
               </p>
-            ) : null}
-          </Motion.div>
-        ) : null}
+            )}
+          </Motion.header>
+        )}
         {children}
       </div>
     </section>
   )
 }
-
-export default Section

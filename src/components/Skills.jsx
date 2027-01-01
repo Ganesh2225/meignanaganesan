@@ -1,5 +1,5 @@
 import { motion as Motion } from 'framer-motion'
-import { Bot, Cloud, Database, Monitor, Server } from 'lucide-react'
+import { Bot, Cloud, Database, Monitor, Server, Workflow } from 'lucide-react'
 import Section from './Section'
 import { skillGroups } from '../data'
 
@@ -53,7 +53,14 @@ const Skills = () => {
                     key={item}
                     className="rounded-lg border border-slate-400/20 bg-navy-elevated px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:border-brand-violet/45 hover:text-ink-primary"
                   >
-                    {item}
+                    {item === 'n8n (workflow automation)' ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Workflow size={15} className="shrink-0 text-brand-cyan" aria-hidden="true" />
+                        {item}
+                      </span>
+                    ) : (
+                      item
+                    )}
                   </li>
                 ))}
               </ul>

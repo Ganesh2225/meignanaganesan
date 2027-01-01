@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Meignanaganesan S',
-  title: 'Full-Stack Developer | AI Automation Specialist | Web Developer',
+  title: 'Full-Stack Developer | Web Developer',
   headline:
     'I engineer fast, reliable web applications, e-commerce stores, and AI-powered workflows that help businesses ship faster and convert more customers.',
   availability: 'Available for freelance projects · Remote (IST)',
@@ -79,7 +79,7 @@ export const services = [
     title: 'AI Integrations',
     outcome: 'Automate repetitive business workflows and speed up customer responses.',
     description:
-      'Practical AI integrations connecting modern LLM APIs, automated lead/enquiry workflows, and smart internal assistants directly into your existing web stack.',
+      'Practical AI integrations connecting modern LLM APIs, automated lead/enquiry workflows, and smart internal assistants directly into your existing web stack, with n8n workflow automation to connect your business tools.',
     deliverables: ['AI API integrations', 'Automated workflows', 'Smart enquiry & data tools'],
   },
 ]
@@ -118,7 +118,7 @@ export const skillGroups = [
     icon: 'bot',
     title: 'AI Integrations & Automation',
     accent: 'cyan',
-    items: ['AI API Integrations', 'Workflow Automation', 'Smart Web Assistants', 'Process Automation'],
+    items: ['AI API Integrations', 'n8n (workflow automation)', 'Workflow Automation', 'Smart Web Assistants', 'Process Automation'],
   },
 ]
 

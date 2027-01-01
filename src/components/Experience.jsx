@@ -1,51 +1,98 @@
-import { Briefcase } from 'lucide-react'
+import { motion as Motion } from 'framer-motion'
+import { Briefcase, CheckCircle2, GraduationCap } from 'lucide-react'
 import Section from './Section'
-import { experience } from '../data'
+import { education, experience } from '../data'
 
 const Experience = () => {
   return (
-    <Section id="experience" title="Experience">
-      <ol className="relative space-y-6 border-l border-line pl-6 sm:pl-8">
-        {experience.map((job) => (
-          <li key={`${job.company}-${job.period}`} data-animate className="relative">
+    <Section
+      id="experience"
+      eyebrow="Experience & Education"
+      title="Proven delivery across agencies, e-commerce, and MERN apps."
+      description="Real production roles and academic foundations—no inflated metrics."
+    >
+      <ol className="relative space-y-6 border-l border-slate-400/20 pl-6 sm:pl-9">
+        {experience.map((job, idx) => (
+          <Motion.li
+            key={`${job.company}-${job.period}`}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: idx * 0.08 }}
+            className="relative"
+          >
             <span
               aria-hidden="true"
-              className={`absolute -left-[1.95rem] top-7 h-3.5 w-3.5 rounded-full border-2 border-spruce sm:-left-[2.45rem] ${
-                job.current ? 'bg-spruce' : 'bg-paper'
+              className={`absolute -left-[1.95rem] top-7 h-3.5 w-3.5 rounded-full border-2 sm:-left-[2.7rem] ${
+                job.current
+                  ? 'border-brand-cyan bg-brand-cyan shadow-[0_0_12px_rgba(34,211,238,0.8)]'
+                  : 'border-brand-violet bg-navy'
               }`}
             />
-            <article
-              data-hover="lift"
-              className="rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
-            >
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <p className="text-sm font-semibold text-spruce">{job.period}</p>
-                {job.current ? (
-                  <span className="rounded-full bg-spruce-soft px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-spruce">
-                    Present
+            <article className="glass-card p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-3.5">
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-indigo/30 bg-brand-indigo/15 text-brand-violet">
+                    <Briefcase size={20} aria-hidden="true" />
                   </span>
-                ) : null}
-              </div>
-              <div className="mt-3 flex items-start gap-3">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-spruce-soft text-spruce">
-                  <Briefcase size={18} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-display text-2xl font-medium leading-tight text-ink">
-                    {job.role}
-                  </h3>
-                  <p className="mt-1 text-base text-muted">{job.company}</p>
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-ink-primary sm:text-2xl">
+                      {job.role}
+                    </h3>
+                    <p className="mt-0.5 text-base font-medium text-brand-cyan">{job.company}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-slate-400/20 bg-navy-elevated px-3 py-1 text-xs font-semibold text-ink-secondary">
+                    {job.period}
+                  </span>
+                  {job.current ? (
+                    <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                      Current
+                    </span>
+                  ) : null}
                 </div>
               </div>
-              <ul className="mt-5 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-ink marker:text-spruce sm:text-base">
+
+              <ul className="mt-6 space-y-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
                 {job.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+                  <li key={bullet} className="flex items-start gap-3">
+                    <CheckCircle2
+                      size={17}
+                      className="mt-1 shrink-0 text-brand-indigoLight"
+                      aria-hidden="true"
+                    />
+                    <span>{bullet}</span>
+                  </li>
                 ))}
               </ul>
             </article>
-          </li>
+          </Motion.li>
         ))}
       </ol>
+
+      <div className="mt-12">
+        <h3 className="mb-5 flex items-center gap-2.5 font-display text-xl font-bold text-ink-primary">
+          <GraduationCap size={22} className="text-brand-cyan" aria-hidden="true" />
+          Education
+        </h3>
+        <div className="grid gap-4 md:grid-cols-3">
+          {education.map((item) => (
+            <div key={item.credential} className="glass-card p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-violet">
+                {item.period}
+              </p>
+              <h4 className="mt-2 font-display text-lg font-bold leading-snug text-ink-primary">
+                {item.credential}
+              </h4>
+              <p className="mt-1.5 text-sm text-ink-secondary">{item.institution}</p>
+              <p className="mt-4 inline-flex rounded-lg border border-brand-cyan/30 bg-brand-cyan/10 px-2.5 py-1 text-xs font-semibold text-brand-cyan">
+                Score: {item.score}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
     </Section>
   )
 }

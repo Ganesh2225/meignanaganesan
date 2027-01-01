@@ -1,9 +1,50 @@
 import { useRef, useState } from 'react'
-import { Linkedin, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { motion as Motion } from 'framer-motion'
+import {
+  ArrowUpRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Send,
+} from 'lucide-react'
 import Section from './Section'
 import { profile } from '../data'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+const contactCards = [
+  {
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: 'WhatsApp',
+    value: 'Message on WhatsApp',
+    href: profile.whatsappHref,
+    icon: MessageCircle,
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    value: profile.linkedinLabel,
+    href: profile.linkedin,
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    label: 'GitHub',
+    value: profile.githubLabel,
+    href: profile.github,
+    icon: Github,
+    external: true,
+  },
+]
 
 const Contact = () => {
   const [submitState, setSubmitState] = useState('idle')
@@ -20,10 +61,7 @@ const Contact = () => {
 
   const validate = ({ name, email, message }) => {
     const next = { name: '', email: '', message: '' }
-
-    if (!name) {
-      next.name = 'Please enter your name.'
-    }
+    if (!name) next.name = 'Please enter your name.'
     if (!email) {
       next.email = 'Please enter your email address.'
     } else if (!EMAIL_PATTERN.test(email)) {
@@ -34,7 +72,6 @@ const Contact = () => {
     } else if (message.length < 10) {
       next.message = 'Please enter at least 10 characters so I know how I can help.'
     }
-
     return next
   }
 
@@ -58,13 +95,9 @@ const Contact = () => {
     const validationErrors = validate({ name, email, message })
     if (validationErrors.name || validationErrors.email || validationErrors.message) {
       setErrors(validationErrors)
-      if (validationErrors.name) {
-        nameRef.current?.focus()
-      } else if (validationErrors.email) {
-        emailRef.current?.focus()
-      } else if (validationErrors.message) {
-        messageRef.current?.focus()
-      }
+      if (validationErrors.name) nameRef.current?.focus()
+      else if (validationErrors.email) emailRef.current?.focus()
+      else if (validationErrors.message) messageRef.current?.focus()
       return
     }
 
@@ -98,98 +131,85 @@ const Contact = () => {
     }
   }
 
-  const details = [
-    {
-      label: 'Email',
-      value: profile.email,
-      href: `mailto:${profile.email}`,
-      icon: Mail,
-    },
-    {
-      label: 'Phone',
-      value: profile.phone,
-      href: profile.phoneHref,
-      icon: Phone,
-    },
-    {
-      label: 'WhatsApp',
-      value: 'Chat on WhatsApp',
-      href: profile.whatsappHref,
-      icon: MessageCircle,
-      external: true,
-    },
-    {
-      label: 'LinkedIn',
-      value: profile.linkedinLabel,
-      href: profile.linkedin,
-      icon: Linkedin,
-      external: true,
-    },
-  ]
-
   const isSubmitting = submitState === 'submitting'
 
   return (
     <Section
       id="contact"
       eyebrow="Contact"
-      title="Ways to reach me."
-      description="Email, phone, and WhatsApp go straight through. The form sends your message directly from this page."
+      title="Let's build your next project."
+      description="Share your goals, timeline, or codebase challenge. Reach out via email, WhatsApp, LinkedIn, GitHub, or the form below."
     >
-      <div className="grid min-w-0 gap-6 lg:grid-cols-2">
-        <div
-          data-animate
-          data-hover="lift"
-          className="h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <Motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45 }}
+          className="glass-card flex h-full min-w-0 flex-col justify-between p-6 sm:p-8"
         >
-          <h3 className="font-display text-2xl font-medium text-ink">Details</h3>
-          <address className="mt-6 space-y-3 not-italic">
-            {details.map((item) => {
-              const Icon = item.icon
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="group flex min-h-[44px] min-w-[44px] items-center gap-3 rounded-xl p-1.5 -mx-1.5 transition hover:bg-paper-deep/60"
-                  {...(item.external
-                    ? { target: '_blank', rel: 'me noopener noreferrer' }
-                    : {})}
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-spruce-soft text-spruce">
-                    <Icon size={18} aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                      {item.label}
+          <div>
+            <h3 className="font-display text-2xl font-bold text-ink-primary">Direct Channels</h3>
+            <p className="mt-2 text-sm text-ink-secondary">
+              Available for remote freelance work with international clients.
+            </p>
+
+            <div className="mt-6 space-y-3">
+              {contactCards.map((item) => {
+                const Icon = item.icon
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="group flex min-h-[56px] min-w-[44px] items-center justify-between gap-3 rounded-xl border border-slate-400/15 bg-navy-elevated/70 px-4 py-3 transition hover:border-brand-cyan/50 hover:bg-navy-elevated"
+                  >
+                    <span className="flex min-w-0 items-center gap-3.5">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-indigo/30 bg-brand-indigo/15 text-brand-cyan">
+                        <Icon size={18} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 block truncate text-sm font-medium text-ink-primary group-hover:text-brand-cyan">
+                          {item.value}
+                        </span>
+                      </span>
                     </span>
-                    <span className="mt-0.5 block max-w-full font-medium text-ink underline decoration-line underline-offset-4 [overflow-wrap:anywhere] group-hover:text-spruce group-hover:decoration-spruce">
-                      {item.value}
-                      {item.external ? (
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      ) : null}
-                    </span>
-                  </span>
-                </a>
-              )
-            })}
-            <div className="flex min-h-[44px] items-center gap-3 p-1.5 -mx-1.5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-spruce-soft text-spruce">
-                <MapPin size={18} aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                  Location
-                </p>
-                <p className="mt-0.5 font-medium text-ink">{profile.location}</p>
+                    <ArrowUpRight
+                      size={16}
+                      className="shrink-0 text-ink-muted transition group-hover:text-brand-cyan"
+                      aria-hidden="true"
+                    />
+                    {item.external ? (
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    ) : null}
+                  </a>
+                )
+              })}
+
+              <div className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-slate-400/15 bg-navy-elevated/40 px-4 py-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-violet/30 bg-brand-violet/15 text-brand-violet">
+                  <MapPin size={18} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                    Location
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-ink-primary">{profile.location}</p>
+                </div>
               </div>
             </div>
-          </address>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 border-t border-slate-400/15 pt-6 sm:flex-row">
             <a
               href={profile.resume}
               download="Meignanaganesan_S_Resume.pdf"
-              className="btn-primary"
+              className="btn-secondary flex-1"
             >
+              <Download size={17} className="text-brand-violet" aria-hidden="true" />
               Download Resume
               <span className="sr-only"> PDF</span>
             </a>
@@ -197,25 +217,32 @@ const Contact = () => {
               href={profile.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-spruce hover:text-spruce"
+              className="btn-primary flex-1"
             >
-              <MessageCircle size={18} aria-hidden="true" />
-              Chat on WhatsApp
+              <MessageCircle size={17} aria-hidden="true" />
+              WhatsApp Chat
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
-        </div>
+        </Motion.div>
 
-        <form
-          data-animate
+        <Motion.form
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
           noValidate
           onSubmit={handleSubmit}
-          className="relative h-full min-w-0 rounded-2xl border border-line bg-paper-card p-5 shadow-card sm:p-7"
+          className="glass-card relative h-full min-w-0 p-6 sm:p-8"
         >
-          <h3 className="font-display text-2xl font-medium text-ink">Send a message</h3>
+          <h3 className="font-display text-2xl font-bold text-ink-primary">Send a Message</h3>
+          <p className="mt-2 text-sm text-ink-secondary">
+            Tell me about your project scope, stack, or timeline.
+          </p>
+
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="name" className="mb-2 block text-sm font-medium text-ink">
+              <label htmlFor="name" className="mb-2 block text-sm font-medium text-ink-primary">
                 Name
               </label>
               <input
@@ -225,23 +252,29 @@ const Contact = () => {
                 type="text"
                 required
                 autoComplete="name"
-                placeholder="Your name"
+                placeholder="Your full name"
                 disabled={isSubmitting}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'name-error' : undefined}
                 onChange={() => clearFieldError('name')}
-                className={`min-h-[44px] w-full rounded-lg border bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted disabled:opacity-70 ${
-                  errors.name ? 'border-error' : 'border-line'
+                className={`min-h-[44px] w-full rounded-xl border bg-navy-elevated px-3.5 py-3 text-base text-ink-primary outline-none transition placeholder:text-ink-muted focus:border-brand-cyan disabled:opacity-70 ${
+                  errors.name ? 'border-red-400' : 'border-slate-400/20'
                 }`}
               />
               {errors.name ? (
-                <p id="name-error" role="alert" aria-live="polite" className="mt-1.5 text-sm font-medium text-error">
+                <p
+                  id="name-error"
+                  role="alert"
+                  aria-live="polite"
+                  className="mt-1.5 text-sm font-medium text-red-300"
+                >
                   {errors.name}
                 </p>
               ) : null}
             </div>
+
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-medium text-ink">
+              <label htmlFor="email" className="mb-2 block text-sm font-medium text-ink-primary">
                 Email
               </label>
               <input
@@ -251,24 +284,30 @@ const Contact = () => {
                 type="email"
                 required
                 autoComplete="email"
-                placeholder="you@email.com"
+                placeholder="you@company.com"
                 disabled={isSubmitting}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 onChange={() => clearFieldError('email')}
-                className={`min-h-[44px] w-full rounded-lg border bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted disabled:opacity-70 ${
-                  errors.email ? 'border-error' : 'border-line'
+                className={`min-h-[44px] w-full rounded-xl border bg-navy-elevated px-3.5 py-3 text-base text-ink-primary outline-none transition placeholder:text-ink-muted focus:border-brand-cyan disabled:opacity-70 ${
+                  errors.email ? 'border-red-400' : 'border-slate-400/20'
                 }`}
               />
               {errors.email ? (
-                <p id="email-error" role="alert" aria-live="polite" className="mt-1.5 text-sm font-medium text-error">
+                <p
+                  id="email-error"
+                  role="alert"
+                  aria-live="polite"
+                  className="mt-1.5 text-sm font-medium text-red-300"
+                >
                   {errors.email}
                 </p>
               ) : null}
             </div>
+
             <div>
-              <label htmlFor="message" className="mb-2 block text-sm font-medium text-ink">
-                Message
+              <label htmlFor="message" className="mb-2 block text-sm font-medium text-ink-primary">
+                Project Details
               </label>
               <textarea
                 ref={messageRef}
@@ -276,21 +315,27 @@ const Contact = () => {
                 name="message"
                 required
                 rows={5}
-                placeholder="Tell me a little about what you need."
+                placeholder="Tell me what you are building, your timeline, and how I can help."
                 disabled={isSubmitting}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'message-error' : undefined}
                 onChange={() => clearFieldError('message')}
-                className={`w-full resize-y rounded-lg border bg-paper px-3 py-3 text-base text-ink outline-none placeholder:text-muted disabled:opacity-70 ${
-                  errors.message ? 'border-error' : 'border-line'
+                className={`w-full resize-y rounded-xl border bg-navy-elevated px-3.5 py-3 text-base text-ink-primary outline-none transition placeholder:text-ink-muted focus:border-brand-cyan disabled:opacity-70 ${
+                  errors.message ? 'border-red-400' : 'border-slate-400/20'
                 }`}
               />
               {errors.message ? (
-                <p id="message-error" role="alert" aria-live="polite" className="mt-1.5 text-sm font-medium text-error">
+                <p
+                  id="message-error"
+                  role="alert"
+                  aria-live="polite"
+                  className="mt-1.5 text-sm font-medium text-red-300"
+                >
                   {errors.message}
                 </p>
               ) : null}
             </div>
+
             <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
               <label htmlFor="company-website">Company website</label>
               <input
@@ -301,24 +346,37 @@ const Contact = () => {
                 autoComplete="off"
               />
             </div>
+
             <button
               type="submit"
-              className="btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
               disabled={isSubmitting}
+              className="btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
             >
-              {isSubmitting ? 'Sending…' : 'Send message'}
+              <Send size={16} aria-hidden="true" />
+              {isSubmitting ? 'Sending…' : 'Send Message'}
             </button>
+
             {submitState === 'success' ? (
-              <p role="status" aria-live="polite" className="text-sm font-medium leading-relaxed text-spruce">
-                Thanks{senderName ? `, ${senderName}` : ''}. Your message was sent. I will get back to you soon.
+              <p
+                role="status"
+                aria-live="polite"
+                className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm font-medium text-emerald-300"
+              >
+                Thanks{senderName ? `, ${senderName}` : ''}. Your message was sent—I&apos;ll get
+                back to you soon.
               </p>
             ) : null}
+
             {submitState === 'error' ? (
-              <p role="alert" aria-live="polite" className="text-sm leading-relaxed text-ink">
-                The message could not be sent from this page. Please email{' '}
+              <p
+                role="alert"
+                aria-live="polite"
+                className="rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200"
+              >
+                The message could not be sent right now. Please email{' '}
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex min-h-[44px] items-center font-medium text-spruce underline decoration-spruce/40 underline-offset-4 hover:decoration-spruce"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-brand-cyan underline underline-offset-4"
                 >
                   {profile.email}
                 </a>
@@ -326,7 +384,7 @@ const Contact = () => {
               </p>
             ) : null}
           </div>
-        </form>
+        </Motion.form>
       </div>
     </Section>
   )

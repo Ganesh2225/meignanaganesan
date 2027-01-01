@@ -1,104 +1,32 @@
-import { useEffect, useRef } from 'react'
-import { gsap, useGSAP, prefersReducedMotion } from '../gsap'
+import { motion as Motion } from 'framer-motion'
 
-const Section = ({ id, eyebrow, title, description, children, tight = false }) => {
-  const sectionRef = useRef(null)
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return
-      const blocks = sectionRef.current?.querySelectorAll('[data-animate]')
-      if (!blocks?.length) return
-
-      gsap.from(blocks, {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.65,
-        stagger: 0.07,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 86%',
-          once: true,
-        },
-        onComplete: () => {
-          gsap.set(blocks, { clearProps: 'transform,opacity,visibility' })
-        },
-      })
-    },
-    { scope: sectionRef },
-  )
-
-  useEffect(() => {
-    const root = sectionRef.current
-    if (!root || prefersReducedMotion()) return undefined
-
-    const cleanups = []
-    root.querySelectorAll('[data-hover]').forEach((el) => {
-      const lift = el.getAttribute('data-hover') === 'lift'
-      const enter = (event) => {
-        if (event.pointerType && event.pointerType !== 'mouse') return
-        if (lift) {
-          gsap.to(el, { y: -4, duration: 0.28, ease: 'power2.out', overwrite: 'auto' })
-        } else {
-          const isDark = document.documentElement.classList.contains('dark')
-          gsap.to(el, {
-            backgroundColor: isDark ? 'rgba(78, 194, 149, 0.07)' : 'rgba(15, 92, 64, 0.05)',
-            duration: 0.25,
-            overwrite: 'auto',
-          })
-        }
-      }
-      const leave = (event) => {
-        if (event.pointerType && event.pointerType !== 'mouse') return
-        if (lift) {
-          gsap.to(el, { y: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' })
-        } else {
-          gsap.to(el, {
-            backgroundColor: 'rgba(0, 0, 0, 0)',
-            duration: 0.3,
-            overwrite: 'auto',
-            onComplete: () => gsap.set(el, { clearProps: 'backgroundColor' }),
-          })
-        }
-      }
-      el.addEventListener('pointerenter', enter)
-      el.addEventListener('pointerleave', leave)
-      cleanups.push(() => {
-        el.removeEventListener('pointerenter', enter)
-        el.removeEventListener('pointerleave', leave)
-      })
-    })
-
-    return () => cleanups.forEach((fn) => fn())
-  }, [])
-
+const Section = ({ id, eyebrow, title, description, children, className = '' }) => {
   return (
-    <section
-      id={id}
-      ref={sectionRef}
-      className={`scroll-mt-24 ${tight ? 'py-12 sm:py-16' : 'py-16 sm:py-24'}`}
-    >
+    <section id={id} className={`scroll-mt-24 py-16 sm:py-24 ${className}`}>
       <div className="shell">
         {title ? (
-          <div
-            data-animate
-            className={description || eyebrow ? 'mb-10 max-w-2xl sm:mb-12' : 'mb-8 max-w-2xl'}
+          <Motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="mb-10 max-w-2xl sm:mb-14"
           >
             {eyebrow ? (
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-spruce">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-cyan">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-cyan" />
                 {eyebrow}
               </p>
             ) : null}
-            <h2
-              className={`${eyebrow ? 'mt-3' : ''} font-display text-[clamp(1.8rem,3vw,2.5rem)] font-medium leading-tight tracking-[-0.02em] text-ink`}
-            >
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
               {title}
             </h2>
             {description ? (
-              <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{description}</p>
+              <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
+                {description}
+              </p>
             ) : null}
-          </div>
+          </Motion.div>
         ) : null}
         {children}
       </div>

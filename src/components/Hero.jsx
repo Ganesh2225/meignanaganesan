@@ -1,105 +1,138 @@
-import { useRef } from 'react'
-import { ArrowRight, Download } from 'lucide-react'
+import { motion as Motion } from 'framer-motion'
+import { ArrowRight, CheckCircle2, Code2, Download, FolderKanban, Globe, Sparkles } from 'lucide-react'
 import { profile, stats } from '../data'
-import { gsap, useGSAP, prefersReducedMotion } from '../gsap'
+
+const coreStack = ['React', 'Next.js', 'Node.js', 'PHP', 'WordPress', 'Shopify', 'AI Automation']
 
 const Hero = () => {
-  const heroRef = useRef(null)
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return
-      const items = heroRef.current?.querySelectorAll('.hero-item')
-      if (!items?.length) return
-
-      gsap.from(items, {
-        y: 16,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.07,
-        ease: 'power3.out',
-        onComplete: () => {
-          gsap.set(items, { clearProps: 'transform,opacity,visibility' })
-        },
-      })
-    },
-    { scope: heroRef },
-  )
-
   return (
     <section
       id="home"
-      ref={heroRef}
-      className="relative scroll-mt-24 overflow-hidden bg-hero text-[#f3f0e8]"
+      className="relative scroll-mt-24 overflow-hidden border-b border-slate-400/10 py-16 sm:py-24 lg:py-28"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#f3f0e8]/10" />
-        <div className="absolute -right-8 top-16 h-48 w-48 rounded-full bg-[#0f5c40]/25 blur-3xl" />
+        <div className="grid-pattern absolute inset-0 opacity-50" />
+        <Motion.div
+          animate={{ y: [0, -14, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-indigo/20 blur-3xl"
+        />
+        <Motion.div
+          animate={{ y: [0, 12, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-brand-cyan/15 blur-3xl"
+        />
       </div>
 
-      <div className="shell relative py-16 sm:py-20 lg:py-24">
-        <p className="hero-item text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
-          {profile.location}
-        </p>
-        <h1 className="hero-item hero-name mt-4 font-display font-medium text-[#f3f0e8]">
-          {profile.name}
-        </h1>
-        <p className="hero-item mt-5 max-w-4xl font-sans text-base font-medium leading-relaxed text-[#f3f0e8]/90 sm:text-lg lg:text-xl">
-          {profile.headline}
-        </p>
+      <div className="shell relative">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(20rem,0.75fr)] lg:gap-14">
+          <Motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+          >
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold text-emerald-300 sm:text-sm">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
+              {profile.availability}
+            </div>
 
-        <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)] lg:gap-16">
-          <div>
-            <p className="hero-item max-w-xl text-base leading-relaxed text-[#f3f0e8]/80 sm:text-lg">
-              {profile.tagline}
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink-primary sm:text-5xl lg:text-6xl">
+              {profile.name}
+            </h1>
+
+            <p className="mt-4 font-display text-lg font-semibold text-brand-violet sm:text-xl lg:text-2xl">
+              {profile.title}
             </p>
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+              {profile.headline}
+            </p>
+
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a className="hero-item btn-light" href="#contact">
-                Start a Project
+              <a href="#contact" className="btn-primary px-6">
+                Hire Me
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="hero-item btn-light-ghost" href="#projects">
+              <a href="#projects" className="btn-secondary px-6">
+                <FolderKanban size={18} className="text-brand-cyan" aria-hidden="true" />
                 View Projects
               </a>
               <a
-                className="hero-item btn-light-ghost"
                 href={profile.resume}
                 download="Meignanaganesan_S_Resume.pdf"
+                className="btn-secondary px-5"
               >
+                <Download size={18} className="text-brand-violet" aria-hidden="true" />
                 Download Resume
-                <Download size={18} aria-hidden="true" />
                 <span className="sr-only"> PDF</span>
               </a>
             </div>
 
-            <div className="mt-10 grid max-w-lg grid-cols-2 gap-3">
+            <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="hero-item rounded-xl border border-[#f3f0e8]/15 bg-[#f3f0e8]/[0.04] px-4 py-4"
-                >
-                  <p className="font-display text-4xl leading-none text-[#f3f0e8]">{stat.value}</p>
-                  <p className="mt-2 text-xs leading-snug text-[#f3f0e8]/80 sm:text-sm">
-                    {stat.label}
-                  </p>
+                <div key={stat.label} className="glass-card px-4 py-4">
+                  <p className="font-display text-2xl font-bold text-ink-primary">{stat.value}</p>
+                  <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">{stat.label}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </Motion.div>
 
-          <aside className="hero-item rounded-2xl border border-[#f3f0e8]/15 bg-[#f3f0e8]/[0.04] p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
-              Currently
-            </p>
-            <p className="mt-4 font-display text-3xl font-medium leading-tight text-[#f3f0e8]">
-              {profile.role}
-            </p>
-            <p className="mt-2 text-lg text-[#f3f0e8]/90">{profile.company}</p>
-            <p className="mt-1 text-sm text-[#f3f0e8]/80">{profile.period}</p>
-            <p className="mt-6 border-t border-[#f3f0e8]/15 pt-6 text-sm leading-relaxed text-[#f3f0e8]/80">
-              Available for remote hourly and project-based work, alongside current full stack client projects.
-            </p>
-          </aside>
+          <Motion.aside
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
+            className="glass-card relative overflow-hidden p-6 sm:p-7"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-cyan"
+            />
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">
+                <Sparkles size={15} aria-hidden="true" />
+                Current Role
+              </span>
+              <span className="rounded-full border border-slate-400/20 bg-navy-elevated px-3 py-1 text-xs font-medium text-ink-secondary">
+                {profile.period}
+              </span>
+            </div>
+
+            <p className="mt-5 font-display text-2xl font-bold text-ink-primary">{profile.role}</p>
+            <p className="mt-1 text-base font-medium text-brand-violet">{profile.company}</p>
+
+            <ul className="mt-5 space-y-3 border-t border-slate-400/15 pt-5 text-sm text-ink-secondary">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-brand-cyan" aria-hidden="true" />
+                <span>Delivered production web &amp; e-commerce sites for clients in Europe &amp; Australia.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Globe size={17} className="mt-0.5 shrink-0 text-brand-violet" aria-hidden="true" />
+                <span>Remote collaboration across international time zones (based in India, IST).</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Code2 size={17} className="mt-0.5 shrink-0 text-brand-indigoLight" aria-hidden="true" />
+                <span>Clean React, Next.js, Node.js, PHP, WordPress &amp; AI workflow delivery.</span>
+              </li>
+            </ul>
+
+            <div className="mt-6 border-t border-slate-400/15 pt-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                Core Stack
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {coreStack.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-lg border border-slate-400/20 bg-navy-elevated px-2.5 py-1 text-xs font-medium text-ink-primary"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Motion.aside>
         </div>
       </div>
     </section>

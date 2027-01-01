@@ -257,8 +257,8 @@ export const projects = [
     category: 'E-commerce & Web',
     kind: 'Online Marketplace',
     icon: 'store',
-    domain: 'europebay.eu',
-    accent: 'from-brand-indigo/30 via-brand-violet/20 to-navy-elevated',
+    image: '/projects/europebay.webp',
+    imageAlt: 'Europebay marketplace homepage',
     description:
       'European online marketplace supporting both Buy Now purchases and auction-style listings for buyers and sellers with REST API integrations.',
     features: ['Buy Now & auction-style listings', 'Buyer and seller marketplace flows', 'PHP & MySQL backend with REST APIs'],

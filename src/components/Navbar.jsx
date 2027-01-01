@@ -136,7 +136,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-slate-400/10 bg-navy-surface/95 backdrop-blur-xl lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b border-t border-slate-400/10 bg-navy-surface shadow-glass backdrop-blur-xl lg:hidden"
           >
             <div className="shell flex flex-col gap-1 py-3">
               {links.map((link) => {

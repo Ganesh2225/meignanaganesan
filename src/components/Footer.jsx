@@ -24,7 +24,7 @@ const Footer = () => {
         <div>
           <p className="font-display text-lg font-bold text-ink-primary">{profile.name}</p>
           <p className="mt-1 max-w-md text-sm text-ink-secondary">
-            Full-Stack Developer, AI Automation Specialist &amp; Web Developer · Remote (IST)
+            Full-Stack Developer | Web Developer · Remote (IST)
           </p>
         </div>
 

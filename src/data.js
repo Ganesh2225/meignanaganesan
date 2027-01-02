@@ -22,6 +22,9 @@ export const profile = {
   resume: '/Meignanaganesan_S_Resume.pdf',
 }
 
+// Public access key intended for client-side form submissions.
+export const web3FormsAccessKey = 'ab935731-657f-456d-983f-d30a7f93c9a1'
+
 export const stats = [
   { value: '3+ Years', label: 'Production Experience' },
   { value: '7 Projects', label: 'Client Web Projects' },

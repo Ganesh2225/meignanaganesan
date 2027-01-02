@@ -10,9 +10,9 @@ import {
   Send,
 } from 'lucide-react'
 import Section from './Section'
-import { profile } from '../data'
+import { profile, web3FormsAccessKey } from '../data'
 
-const initialForm = { name: '', email: '', message: '', _honey: '' }
+const initialForm = { name: '', email: '', message: '', _honey: '', botcheck: false }
 
 function validate(form) {
   const errors = {}
@@ -68,7 +68,8 @@ export default function Contact() {
   const [status, setStatus] = useState({ state: 'idle', text: '' })
 
   const handleChange = (event) => {
-    const { name, value } = event.target
+    const { name, type, checked } = event.target
+    const value = type === 'checkbox' ? checked : event.target.value
     setForm((prev) => ({ ...prev, [name]: value }))
     if (errors[name]) {
       setErrors((prev) => {
@@ -81,7 +82,7 @@ export default function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    if (form._honey) return
+    if (form._honey || form.botcheck) return
 
     const validationErrors = validate(form)
     if (Object.keys(validationErrors).length > 0) {
@@ -98,22 +99,26 @@ export default function Contact() {
     setStatus({ state: 'sending', text: 'Sending message…' })
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: web3FormsAccessKey,
           name: form.name.trim(),
           email: form.email.trim(),
           message: form.message.trim(),
-          _subject: `Portfolio enquiry from ${form.name.trim()}`,
-          _template: 'table',
+          subject: `New portfolio enquiry from ${form.name.trim()}`,
+          from_name: 'Meignanaganesan Portfolio',
+          replyto: form.email.trim(),
+          botcheck: form.botcheck,
         }),
       })
 
-      if (!response.ok) {
+      const result = await response.json()
+      if (!response.ok || result?.success !== true) {
         throw new Error('Request failed')
       }
 
@@ -152,6 +157,16 @@ export default function Contact() {
             type="text"
             name="_honey"
             value={form._honey}
+            onChange={handleChange}
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+          <input
+            type="checkbox"
+            name="botcheck"
+            checked={form.botcheck}
             onChange={handleChange}
             className="hidden"
             tabIndex={-1}

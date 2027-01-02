@@ -2,14 +2,11 @@ import { useState } from 'react'
 import { motion as Motion } from 'framer-motion'
 import {
   ArrowRight,
-  CalendarCheck,
   CheckCircle2,
-  ClipboardList,
   ExternalLink,
   Fish,
   HeartPulse,
   PawPrint,
-  QrCode,
   ShoppingBag,
   Store,
 } from 'lucide-react'
@@ -19,8 +16,8 @@ import { projects } from '../data'
 const filters = [
   { id: 'All', label: 'All Projects' },
   { id: 'E-commerce & Web', label: 'E-commerce & Web' },
-  { id: 'MERN Business Apps', label: 'MERN Business Apps' },
-]
+  { id: 'Digital Product Websites', label: 'Digital Product Websites' },
+].filter((filter) => filter.id === 'All' || projects.some((project) => project.category === filter.id))
 
 const projectIcons = {
   fish: Fish,
@@ -28,9 +25,6 @@ const projectIcons = {
   health: HeartPulse,
   bag: ShoppingBag,
   paw: PawPrint,
-  calendar: CalendarCheck,
-  qr: QrCode,
-  tasks: ClipboardList,
 }
 
 export default function Projects() {
@@ -46,7 +40,7 @@ export default function Projects() {
       id="projects"
       eyebrow="Selected Work"
       title="Production client websites & business applications"
-      subtitle="Real e-commerce storefronts, healthcare platforms, marketplaces, and custom MERN business apps delivered for clients in Europe, Australia, and India."
+      subtitle="Real e-commerce storefronts, healthcare platforms, marketplaces, and digital product websites developed for clients."
     >
       <div
         className="mb-6 flex flex-wrap gap-2 sm:mb-8"

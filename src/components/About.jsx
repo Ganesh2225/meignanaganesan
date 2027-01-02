@@ -35,9 +35,8 @@ export default function About() {
             At <strong className="font-semibold text-ink-primary">{profile.company}</strong>, I have
             delivered live websites and e-commerce platforms for clients across Europe and Australia,
             including a 1,500+ product Shopify store for Reef Haven alongside B2B, healthcare,
-            marketplace, and WordPress sites. Previously at Digisailor, I built custom MERN stack
-            applications for healthcare booking, QR-code attendance and invoicing, and task
-            management.
+            marketplace, and WordPress sites. Previously at Digisailor, I developed and maintained full-stack MERN
+            applications.
           </p>
 
           <div className="mt-6 border-t border-slate-400/10 pt-5">

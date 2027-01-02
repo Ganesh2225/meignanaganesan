@@ -24,7 +24,7 @@ export const profile = {
 
 export const stats = [
   { value: '3+ Years', label: 'Production Experience' },
-  { value: '8+ Projects', label: 'Client & Business Apps' },
+  { value: '7 Projects', label: 'Client Web Projects' },
   { value: 'EU & AU', label: 'International Delivery' },
 ]
 
@@ -187,8 +187,7 @@ export const experience = [
     current: false,
     bullets: [
       'Developed and maintained full-stack MERN applications (MongoDB, Express.js, React.js, and Node.js) over 15 months following the MVC pattern.',
-      'Designed 3 business applications: a doctor appointment booking system, a QR-code attendance and invoicing system, and a task management system.',
-      'Built 4 client projects spanning healthcare booking, CSR tailoring operations, electronics task tracking, and a container-homes website.',
+      'Built a client website for container homes.',
       'Applied Git and GitHub for version control alongside AWS and GCP cloud platforms.',
     ],
   },
@@ -266,43 +265,28 @@ export const projects = [
     url: 'https://europebay.eu/',
   },
   {
-    id: 'kaviyam-healthcare',
-    title: 'Kaviyam Healthcare Services',
-    category: 'MERN Business Apps',
-    kind: 'Appointment Booking System',
-    icon: 'calendar',
-    domain: 'Internal MERN Web App',
-    accent: 'from-brand-indigo/25 via-brand-violet/15 to-navy-elevated',
-    description:
-      'Full-stack doctor appointment booking application with real-time slot availability and employee management built for a healthcare operations team.',
-    features: ['Real-time doctor availability scheduling', 'Employee & staff management portal', 'MVC architecture on MERN stack'],
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    id: 'ewalls',
+    title: 'eWalls',
+    category: 'Digital Product Websites',
+    kind: 'Digital Signage Platform',
+    image: '/projects/ewalls.webp',
+    imageAlt: 'eWalls digital signage platform homepage',
+    description: 'Client web development work on the website for eWalls, a digital signage platform that helps businesses publish, schedule, and manage content across digital displays.',
+    features: ['Content scheduling across multiple screens', 'Remote screen monitoring and content publishing', 'Pricing plans, supported devices, and contact page'],
+    tech: ['Next.js', 'React.js', 'Tailwind CSS', 'AWS CloudFront'],
+    url: 'https://www.ewalls.io/',
   },
   {
-    id: 'hcl-csr-tailoring',
-    title: 'HCL CSR Women Empowerment Tailoring',
-    category: 'MERN Business Apps',
-    kind: 'QR Attendance & Invoicing',
-    icon: 'qr',
-    domain: 'Internal CSR Operations App',
-    accent: 'from-brand-violet/25 via-brand-indigo/15 to-navy-elevated',
-    description:
-      'Operations application built to track tailors and products, record QR-code attendance, and generate accurate invoices for CSR tailoring programs.',
-    features: ['QR-code attendance recording', 'Tailor & product tracking dashboard', 'Automated invoice generation'],
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'QR Codes'],
-  },
-  {
-    id: 'psx-electronics',
-    title: 'PSX Electronics',
-    category: 'MERN Business Apps',
-    kind: 'Task & Inventory Management',
-    icon: 'tasks',
-    domain: 'Internal Operations App',
-    accent: 'from-brand-indigo/25 via-slate-700/25 to-navy-elevated',
-    description:
-      'Task management software with real-time job status tracking and spare parts inventory control designed for an electronics service team.',
-    features: ['Real-time task status tracking', 'Spare parts inventory management', 'Full-stack React & Node.js dashboard'],
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    id: 'smaaker',
+    title: 'Smaaker',
+    category: 'Digital Product Websites',
+    kind: 'Restaurant Ordering Platform',
+    image: '/projects/smaaker.webp',
+    imageAlt: 'Smaaker restaurant ordering platform homepage',
+    description: 'Client web development work on the website for Smaaker, a platform for restaurants offering digital menus, mobile table ordering, and merchant tools.',
+    features: ['Digital menus and venue-specific QR codes', 'Mobile table ordering, payments, and POS integration', 'Merchant dashboard and reporting features'],
+    tech: ['Next.js', 'React.js', 'Tailwind CSS', 'AWS CloudFront'],
+    url: 'https://www.smaaker.com/',
   },
 ]
 
